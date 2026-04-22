@@ -1,31 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-  <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="text/javascript" src="scripts.js"></script>
-  </head>
+<head>
+  <title>Workout Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <body>
-    <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
-    </header>
-    <div id="card-container"></div>
-    <div class="card" style="display: none">
-      <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
-        <ul>
-          <li>Bullet Point 1</li>
-          <li>Bullet Point 2</li>
-          <li>Bullet Point 3</li>
-        </ul>
-      </div>
+<div class="top-banner">
+  <h1>💪 Workout Catalog</h1>
+  <p>Your personal guide to gym exercises</p>
+</div>
+
+<div class="page-wrap">
+
+  <!-- search bar -->
+  <div class="section-box">
+    <p class="section-title">Search</p>
+    <div class="row">
+      <input type="text" id="search-input" placeholder="Search exercises...">
+      <button onclick="searchExercises()">Search</button>
+      <button onclick="showAllCards()">Show All</button>
     </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
+  </div>
+
+  <!-- filter buttons -->
+  <div class="section-box">
+    <p class="section-title">Filter by Category</p>
+    <div class="row">
+      <button class="push-btn" onclick="filterCategory('Push')">Push</button>
+      <button class="pull-btn" onclick="filterCategory('Pull')">Pull</button>
+      <button class="legs-btn" onclick="filterCategory('Legs')">Legs</button>
+      <button class="core-btn" onclick="filterCategory('Core')">Core</button>
+      <button onclick="showAllCards()">All</button>
     </div>
-  </body>
+  </div>
+
+  <!-- favourites -->
+  <div class="section-box">
+    <p class="section-title">Favourites</p>
+    <div class="row">
+      <button class="fav-btn" onclick="showFavourites()">⭐ Show My Favourites</button>
+      <button onclick="showAllCards()">Back to All</button>
+      <span style="margin-left: 10px; color: gray;">❤️ <span id="fav-count">0</span> saved</span>
+    </div>
+  </div>
+
+  <p style="color: gray; margin-top: 10px;">Showing: <span id="showing-count">0</span> / <span id="total-count">0</span> exercises</p>
+
+  <br>
+
+  <div id="exercise-grid"></div>
+
+</div>
+
+<script src="scripts.js"></script>
+
+</body>
 </html>
