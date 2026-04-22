@@ -1,97 +1,198 @@
-/**
- * Data Catalog Project Starter Code - SEA Stage 2
- *
- * This file is where you should be doing most of your work. You should
- * also make changes to the HTML and CSS files, but we want you to prioritize
- * demonstrating your understanding of data structures, and you'll do that
- * with the JavaScript code you write in this file.
- *
- * The comments in this file are only to help you learn how the starter code
- * works. The instructions for the project are in the README. That said, here
- * are the three things you should do first to learn about the starter code:
- * - 1 - Change something small in index.html or style.css, then reload your
- *    browser and make sure you can see that change.
- * - 2 - On your browser, right click anywhere on the page and select
- *    "Inspect" to open the browser developer tools. Then, go to the "console"
- *    tab in the new window that opened up. This console is where you will see
- *    JavaScript errors and logs, which is extremely helpful for debugging.
- *    (These instructions assume you're using Chrome, opening developer tools
- *    may be different on other browsers. We suggest using Chrome.)
- * - 3 - Add another string to the titles array a few lines down. Reload your
- *    browser and observe what happens. You should see a fourth "card" appear
- *    with the string you added to the array, but a broken image.
- *
- */
+var exercises = []
+// i put all the exercises in one by one
+exercises.push({name: "Bench Press", category: "Push", muscle: "Chest", sets: 4, reps: "6-8", difficulty: "Intermediate", equipment: "Barbell"})
+exercises.push({name: "Overhead Press", category: "Push", muscle: "Shoulders", sets: 4, reps: "8-10", difficulty: "Intermediate", equipment: "Barbell"})
+exercises.push({name: "Incline Dumbbell Press", category: "Push", muscle: "Upper Chest", sets: 3, reps: "10-12", difficulty: "Intermediate", equipment: "Dumbbells"})
+exercises.push({name: "Tricep Dips", category: "Push", muscle: "Triceps", sets: 3, reps: "10-12", difficulty: "Beginner", equipment: "Bodyweight"})
+exercises.push({name: "Lateral Raises", category: "Push", muscle: "Side Delts", sets: 4, reps: "12-15", difficulty: "Beginner", equipment: "Dumbbells"})
+exercises.push({name: "Push-Ups", category: "Push", muscle: "Chest", sets: 3, reps: "15-20", difficulty: "Beginner", equipment: "Bodyweight"})
+exercises.push({name: "Pull-Ups", category: "Pull", muscle: "Lats", sets: 4, reps: "6-10", difficulty: "Advanced", equipment: "Bar"})
+exercises.push({name: "Barbell Row", category: "Pull", muscle: "Mid Back", sets: 4, reps: "8-10", difficulty: "Intermediate", equipment: "Barbell"})
+exercises.push({name: "Cable Row", category: "Pull", muscle: "Mid Back", sets: 3, reps: "10-12", difficulty: "Beginner", equipment: "Cable"})
+exercises.push({name: "Face Pulls", category: "Pull", muscle: "Rear Delts", sets: 3, reps: "15-20", difficulty: "Beginner", equipment: "Cable"})
+exercises.push({name: "Bicep Curls", category: "Pull", muscle: "Biceps", sets: 3, reps: "10-12", difficulty: "Beginner", equipment: "Dumbbells"})
+exercises.push({name: "Hammer Curls", category: "Pull", muscle: "Brachialis", sets: 3, reps: "10-12", difficulty: "Beginner", equipment: "Dumbbells"})
+exercises.push({name: "Back Squat", category: "Legs", muscle: "Quads", sets: 4, reps: "5-8", difficulty: "Advanced", equipment: "Barbell"})
+exercises.push({name: "Romanian Deadlift", category: "Legs", muscle: "Hamstrings", sets: 3, reps: "8-10", difficulty: "Intermediate", equipment: "Barbell"})
+exercises.push({name: "Leg Press", category: "Legs", muscle: "Quads", sets: 4, reps: "10-12", difficulty: "Beginner", equipment: "Machine"})
+exercises.push({name: "Walking Lunges", category: "Legs", muscle: "Quads / Glutes", sets: 3, reps: "12 each leg", difficulty: "Beginner", equipment: "Bodyweight"})
+exercises.push({name: "Leg Curl", category: "Legs", muscle: "Hamstrings", sets: 3, reps: "10-12", difficulty: "Beginner", equipment: "Machine"})
+exercises.push({name: "Calf Raises", category: "Legs", muscle: "Calves", sets: 4, reps: "15-20", difficulty: "Beginner", equipment: "Machine"})
+exercises.push({name: "Plank", category: "Core", muscle: "Abs", sets: 3, reps: "60 sec", difficulty: "Beginner", equipment: "Bodyweight"})
+exercises.push({name: "Hanging Leg Raise", category: "Core", muscle: "Lower Abs", sets: 3, reps: "10-15", difficulty: "Advanced", equipment: "Bar"})
+exercises.push({name: "Ab Wheel Rollout", category: "Core", muscle: "Abs", sets: 3, reps: "8-12", difficulty: "Intermediate", equipment: "Ab Wheel"})
+exercises.push({name: "Cable Crunch", category: "Core", muscle: "Abs", sets: 3, reps: "12-15", difficulty: "Beginner", equipment: "Cable"})
 
-const FRESH_PRINCE_URL =
-  "https://upload.wikimedia.org/wikipedia/en/3/33/Fresh_Prince_S1_DVD.jpg";
-const CURB_POSTER_URL =
-  "https://m.media-amazon.com/images/M/MV5BZDY1ZGM4OGItMWMyNS00MDAyLWE2Y2MtZTFhMTU0MGI5ZDFlXkEyXkFqcGdeQXVyMDc5ODIzMw@@._V1_FMjpg_UX1000_.jpg";
-const EAST_LOS_HIGH_POSTER_URL =
-  "https://static.wikia.nocookie.net/hulu/images/6/64/East_Los_High.jpg";
+// update the total number at top
+document.getElementById("total-count").textContent = exercises.length
 
-// This is an array of strings (TV show titles)
-let titles = [
-  "Fresh Prince of Bel Air",
-  "Curb Your Enthusiasm",
-  "East Los High",
-];
-// Your final submission should have much more data than this, and
-// you should use more than just an array of strings to store it all.
+// favourites list
+var myFavourites = []
 
-// This function adds cards the page to display the data in the array
-function showCards() {
-  const cardContainer = document.getElementById("card-container");
-  cardContainer.innerHTML = "";
-  const templateCard = document.querySelector(".card");
+// show all the cards on screen
+function showAllCards() {
+  var grid = document.getElementById("exercise-grid")
+  grid.innerHTML = ""
 
-  for (let i = 0; i < titles.length; i++) {
-    let title = titles[i];
+  for (var i = 0; i < exercises.length; i++) {
+    var ex = exercises[i]
 
-    // This part of the code doesn't scale very well! After you add your
-    // own data, you'll need to do something totally different here.
-    let imageURL = "";
-    if (i == 0) {
-      imageURL = FRESH_PRINCE_URL;
-    } else if (i == 1) {
-      imageURL = CURB_POSTER_URL;
-    } else if (i == 2) {
-      imageURL = EAST_LOS_HIGH_POSTER_URL;
+    var card = document.createElement("div")
+    card.className = "card"
+
+    card.innerHTML = "<h3>" + ex.name + "</h3>" +
+      "<p><b>Category:</b> " + ex.category + "</p>" +
+      "<p><b>Muscle:</b> " + ex.muscle + "</p>" +
+      "<p><b>Equipment:</b> " + ex.equipment + "</p>" +
+      "<p><b>Sets:</b> " + ex.sets + " &nbsp; <b>Reps:</b> " + ex.reps + "</p>" +
+      "<p><b>Difficulty:</b> " + ex.difficulty + "</p>" +
+      "<button onclick='addToFavourites(\"" + ex.name + "\")'>♡ Add Fav</button>"
+
+    grid.appendChild(card)
+  }
+
+  document.getElementById("showing-count").textContent = exercises.length
+}
+
+// search function
+// i tried doing this a different way first but it didnt work
+// this way checks if the name has the thing u typed
+
+function searchExercises() {
+  var whatUserTyped = document.getElementById("search-input").value
+  var lower = whatUserTyped.toLowerCase()
+
+  var grid = document.getElementById("exercise-grid")
+  grid.innerHTML = ""
+  var howManyFound = 0
+
+  for (var i = 0; i < exercises.length; i++) {
+    var ex = exercises[i]
+    var exNameLower = ex.name.toLowerCase()
+
+    // .includes() checks if the word is inside the name
+    if (exNameLower.includes(lower)) {
+
+      var card = document.createElement("div")
+      card.className = "card"
+      card.innerHTML = "<h3>" + ex.name + "</h3>" +
+        "<p><b>Category:</b> " + ex.category + "</p>" +
+        "<p><b>Muscle:</b> " + ex.muscle + "</p>" +
+        "<p><b>Equipment:</b> " + ex.equipment + "</p>" +
+        "<p><b>Sets:</b> " + ex.sets + " &nbsp; <b>Reps:</b> " + ex.reps + "</p>" +
+        "<p><b>Difficulty:</b> " + ex.difficulty + "</p>" +
+        "<button onclick='addToFavourites(\"" + ex.name + "\")'>♡ Add Fav</button>"
+      grid.appendChild(card)
+      howManyFound = howManyFound + 1
     }
+  }
 
-    const nextCard = templateCard.cloneNode(true); // Copy the template card
-    editCardContent(nextCard, title, imageURL); // Edit title and image
-    cardContainer.appendChild(nextCard); // Add new card to the container
+  document.getElementById("showing-count").textContent = howManyFound
+
+  if (howManyFound == 0) {
+    grid.innerHTML = "<p style='color:red;'>nothing found :(</p>"
   }
 }
 
-function editCardContent(card, newTitle, newImageURL) {
-  card.style.display = "block";
+// filter by category
+// this is basically the same as search but for category
 
-  const cardHeader = card.querySelector("h2");
-  cardHeader.textContent = newTitle;
+function filterCategory(categoryName) {
+  var grid = document.getElementById("exercise-grid")
+  grid.innerHTML = ""
+  var count = 0
 
-  const cardImage = card.querySelector("img");
-  cardImage.src = newImageURL;
-  cardImage.alt = newTitle + " Poster";
+  for (var i = 0; i < exercises.length; i++) {
+    var ex = exercises[i]
 
-  // You can use console.log to help you debug!
-  // View the output by right clicking on your website,
-  // select "Inspect", then click on the "Console" tab
-  console.log("new card:", newTitle, "- html: ", card);
+    if (ex.category == categoryName) {
+      var card = document.createElement("div")
+      card.className = "card"
+      card.innerHTML = "<h3>" + ex.name + "</h3>" +
+        "<p><b>Category:</b> " + ex.category + "</p>" +
+        "<p><b>Muscle:</b> " + ex.muscle + "</p>" +
+        "<p><b>Equipment:</b> " + ex.equipment + "</p>" +
+        "<p><b>Sets:</b> " + ex.sets + " &nbsp; <b>Reps:</b> " + ex.reps + "</p>" +
+        "<p><b>Difficulty:</b> " + ex.difficulty + "</p>" +
+        "<button onclick='addToFavourites(\"" + ex.name + "\")'>♡ Add Fav</button>"
+      grid.appendChild(card)
+      count = count + 1
+    }
+  }
+
+  document.getElementById("showing-count").textContent = count
 }
 
-// This calls the addCards() function when the page is first loaded
-document.addEventListener("DOMContentLoaded", showCards);
+// add to favourites
+function addToFavourites(exerciseName) {
 
-function quoteAlert() {
-  console.log("Button Clicked!");
-  alert(
-    "I guess I can kiss heaven goodbye, because it got to be a sin to look this good!",
-  );
+  // check if already saved
+  var alreadySaved = false
+  for (var i = 0; i < myFavourites.length; i++) {
+    if (myFavourites[i] == exerciseName) {
+      alreadySaved = true
+    }
+  }
+
+  if (alreadySaved == true) {
+    alert("you already saved this one!")
+  } else {
+    myFavourites.push(exerciseName)
+    alert("added " + exerciseName + " to favourites!")
+    document.getElementById("fav-count").textContent = myFavourites.length
+  }
 }
 
-function removeLastCard() {
-  titles.pop(); // Remove last item in titles array
-  showCards(); // Call showCards again to refresh
+// show only favourites
+function showFavourites() {
+  var grid = document.getElementById("exercise-grid")
+  grid.innerHTML = ""
+
+  if (myFavourites.length == 0) {
+    grid.innerHTML = "<p style='color: red;'>u have no favourites yet! add some first</p>"
+    return
+  }
+
+  // go through favourites list
+  for (var i = 0; i < myFavourites.length; i++) {
+    var favName = myFavourites[i]
+
+    // now find the exercise that matches this name
+    for (var j = 0; j < exercises.length; j++) {
+      if (exercises[j].name == favName) {
+        var ex = exercises[j]
+
+        var card = document.createElement("div")
+        card.className = "fav-card"
+        card.innerHTML = "<h3>⭐ " + ex.name + "</h3>" +
+          "<p><b>Category:</b> " + ex.category + "</p>" +
+          "<p><b>Muscle:</b> " + ex.muscle + "</p>" +
+          "<p><b>Equipment:</b> " + ex.equipment + "</p>" +
+          "<p><b>Sets:</b> " + ex.sets + " &nbsp; <b>Reps:</b> " + ex.reps + "</p>" +
+          "<p><b>Difficulty:</b> " + ex.difficulty + "</p>" +
+          "<button onclick='removeFav(\"" + ex.name + "\")'>✕ Remove</button>"
+        grid.appendChild(card)
+      }
+    }
+  }
+
+  document.getElementById("showing-count").textContent = myFavourites.length
 }
+
+// remove from favourites
+// i couldnt figure out splice so i just made a new array without that item
+function removeFav(exerciseName) {
+  var newList = []
+  for (var i = 0; i < myFavourites.length; i++) {
+    if (myFavourites[i] != exerciseName) {
+      newList.push(myFavourites[i])
+    }
+  }
+  myFavourites = newList
+  document.getElementById("fav-count").textContent = myFavourites.length
+  // refresh so the card disappears
+  showFavourites()
+}
+
+// load cards when page opens
+showAllCards()
